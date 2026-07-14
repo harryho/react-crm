@@ -154,7 +154,30 @@ function createRouter() {
 // ponytail: MSW is the only thing serving /api/* in every environment, so mocking starts unconditionally - gating it to dev would leave the prod build with no backend.
 async function enableMocking() {
   const { worker } = await import('./mocks/browser');
-  return worker.start({ onUnhandledRequest: 'bypass' });
+  await worker.start({ onUnhandledRequest: 'bypass' });
+  await waitForServiceWorkerControl();
+}
+
+// Extra guarantee beyond worker.start()'s own promise: on some browsers
+// (seen intermittently in production over HTTPS), start() can resolve a
+// beat before navigator.serviceWorker.controller is actually set for this
+// page - the exact window where the app's first fetch bypasses MSW and
+// hits IIS directly (see the matching retry logic in api/client.ts, which
+// stays as a second line of defense regardless). Bounded by a timeout so
+// an unsupported/blocked service worker never blocks the app from
+// rendering entirely.
+function waitForServiceWorkerControl(timeoutMs = 1000): Promise<void> {
+  if (!('serviceWorker' in navigator) || navigator.serviceWorker.controller) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const timer = setTimeout(resolve, timeoutMs);
+    navigator.serviceWorker.addEventListener('controllerchange', function onChange() {
+      navigator.serviceWorker.removeEventListener('controllerchange', onChange);
+      clearTimeout(timer);
+      resolve();
+    });
+  });
 }
 
 // ponytail: createBrowserRouter() runs the initial loader synchronously at construction; build the router only after MSW is ready so the first fetch doesn't race the worker.
