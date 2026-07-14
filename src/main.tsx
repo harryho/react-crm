@@ -10,8 +10,7 @@ import SignInView from './pages/SignInView';
 import { CartProvider } from './contexts/CartContext';
 
 // ponytail: each route uses React Router's `lazy` (not React.lazy + Suspense) so a static import of a page's loader wouldn't pull its component into this chunk. `lazy` loads Component + loader together on first visit.
-function createRouter() {
-  return createBrowserRouter([
+const router = createBrowserRouter([
     {
       Component: App,
       children: [
@@ -149,47 +148,16 @@ function createRouter() {
       ],
     },
   ]);
-}
 
-// ponytail: MSW is the only thing serving /api/* in every environment, so mocking starts unconditionally - gating it to dev would leave the prod build with no backend.
-async function enableMocking() {
-  const { worker } = await import('./mocks/browser');
-  await worker.start({ onUnhandledRequest: 'bypass' });
-  await waitForServiceWorkerControl();
-}
-
-// Extra guarantee beyond worker.start()'s own promise: on some browsers
-// (seen intermittently in production over HTTPS), start() can resolve a
-// beat before navigator.serviceWorker.controller is actually set for this
-// page - the exact window where the app's first fetch bypasses MSW and
-// hits IIS directly (see the matching retry logic in api/client.ts, which
-// stays as a second line of defense regardless). Bounded by a timeout so
-// an unsupported/blocked service worker never blocks the app from
-// rendering entirely.
-function waitForServiceWorkerControl(timeoutMs = 1000): Promise<void> {
-  if (!('serviceWorker' in navigator) || navigator.serviceWorker.controller) {
-    return Promise.resolve();
-  }
-  return new Promise((resolve) => {
-    const timer = setTimeout(resolve, timeoutMs);
-    navigator.serviceWorker.addEventListener('controllerchange', function onChange() {
-      navigator.serviceWorker.removeEventListener('controllerchange', onChange);
-      clearTimeout(timer);
-      resolve();
-    });
-  });
-}
-
-// ponytail: createBrowserRouter() runs the initial loader synchronously at construction; build the router only after MSW is ready so the first fetch doesn't race the worker.
-enableMocking().then(() => {
-  const router = createRouter();
-  ReactDOM.createRoot(document.getElementById('root')!).render(
-    <React.StrictMode>
-      <HelmetProvider >
-        <CartProvider>
-          <RouterProvider router={router} />
-        </CartProvider>
-      </HelmetProvider>
-    </React.StrictMode>
-  );
-});
+// No mocking bootstrap needed: the data layer (src/data/repository.ts) is
+// plain in-memory functions, not a network/Service Worker boundary, so
+// there's nothing async to wait on before the router can safely fetch.
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <HelmetProvider >
+      <CartProvider>
+        <RouterProvider router={router} />
+      </CartProvider>
+    </HelmetProvider>
+  </React.StrictMode>
+);
