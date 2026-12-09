@@ -9,7 +9,6 @@ The boilerplate repo is available [here](https://github.com/harryho/storybook-re
 If you want to build something simpler from scratch, you can follow the README to build your own app step by step.
 
 
-
 ### Live Demo
 
 [Demo](https://react-demo-v6.harryho.org/) The demo is just a proof of concept. It doesn't have back-end API and all features of master branch.
