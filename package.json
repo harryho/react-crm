@@ -14,7 +14,7 @@
   "bugs": {
     "url": "https://github.com/chromaui/intro-storybook-react-template/issues"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11",
