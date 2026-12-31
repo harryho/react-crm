@@ -5,21 +5,23 @@ import type { Session } from '@toolpad/core/AppProvider';
 import { useNavigate } from 'react-router';
 import { useSession } from '../SessionContext';
 
+const DEFAULT_EMAIL = 'demo@example.com';
+const DEFAULT_PASSWORD = 'demo';
+
 const fakeAsyncGetSession = async (formData: any): Promise<Session> => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      console.log(JSON.stringify(formData))
-      // if (formData.get('password') === 'admin' ) {
-      if (formData.get('password') !=='' ) {
+      if (formData.get('password')) {
         resolve({
           user: {
-            name: 'Harry Ho', 
-            email: formData.get('email') || '',
-            image: 'https://avatars.githubusercontent.com/u/19550456',
+            name: 'Harry Ho',
+            email: formData.get('email') || DEFAULT_EMAIL,
+            image: '/assets/images/avatar/avatar-25.webp',
           },
         });
+      } else {
+        reject(new Error('Incorrect credentials.'));
       }
-      reject(new Error('Incorrect credentials.'));
     }, 1000);
   });
 };
@@ -30,6 +32,10 @@ export default function SignInView() {
   return (
     <SignInPage
       providers={[{ id: 'credentials', name: 'Credentials' }]}
+      slotProps={{
+        emailField: { defaultValue: DEFAULT_EMAIL },
+        passwordField: { defaultValue: DEFAULT_PASSWORD },
+      }}
       signIn={async (provider, formData, callbackUrl) => {
         // Demo session
         try {

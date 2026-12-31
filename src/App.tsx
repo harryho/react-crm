@@ -89,9 +89,17 @@ const theme = createTheme({
 agentService.init();
 
 
+const DEFAULT_SESSION: Session = {
+  user: {
+    name: 'Harry Ho',
+    email: 'demo@example.com',
+    image: '/assets/images/avatar/avatar-25.webp',
+  },
+};
+
 export default function App() {
 
-  const [session, setSession] = React.useState<Session | null>(null);
+  const [session, setSession] = React.useState<Session | null>(DEFAULT_SESSION);
   const navigate = useNavigate();
 
   const signIn = React.useCallback(() => {
@@ -99,7 +107,7 @@ export default function App() {
   }, [navigate]);
 
   const signOut = React.useCallback(() => {
-    // setSession(null);
+    setSession(null);
     navigate('/sign-in');
   }, [navigate]);
 

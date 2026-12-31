@@ -1,5 +1,5 @@
 {
-  "name": "react-demo-v6",
+  "name": "react-crm",
   "version": "6.5.1",
   "description": "Boiler template to get up and running quickly with React, Storybook, Vite and TypeScript",
   "author": "Harry Ho <https://harryho.org/>",
@@ -19,7 +19,7 @@
   "dependencies": {
     "@emotion/react": "^11",
     "@emotion/styled": "^11",
-    "@iconify/react": "latest",
+    "@iconify/react": "5.0.2",
     "@mui/icons-material": "^7.3.11",
     "@mui/lab": "^7.0.1-beta.25",
     "@mui/material": "^7.3.11",
@@ -67,7 +67,7 @@
     "vite": "^8.3.7",
     "vitest": "^4.1.11"
   },
-  "resolutions": {
+  "overrides": {
     "jackspeak": "2.1.1"
   }
 }

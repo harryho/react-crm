@@ -43,8 +43,13 @@ export function AccountPopover({ data = [], sx, ...other }: AccountPopoverProps)
 
   const handleClosePopover = useCallback(() => {
     setOpenPopover(null);
-    setSession(null)
   }, []);
+
+  const handleLogout = useCallback(() => {
+    setOpenPopover(null);
+    setSession(null);
+    router.push('/sign-in');
+  }, [router, setSession]);
 
   const handleClickItem = useCallback(
     (path: string) => {
@@ -154,7 +159,7 @@ export function AccountPopover({ data = [], sx, ...other }: AccountPopoverProps)
         <Divider sx={{ borderStyle: 'dashed' }} />
 
         <Box sx={{ p: 1 }}>
-          <Button fullWidth onClick={() => handleClickItem('/sign-in')}
+          <Button fullWidth onClick={handleLogout}
             color="error" size="medium" variant="text">
             Logout
           </Button>

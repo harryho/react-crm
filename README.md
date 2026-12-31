@@ -12,15 +12,15 @@ If you want to build something simpler from scratch, you can follow the README t
 
 ### Live Demo
 
-[Demo](https://react-demo-v6.harryho.org/) The demo is just a proof of concept. It doesn't have back-end API and all features of master branch.
+The demo is just a proof of concept. It doesn't have back-end API and all features of master branch.
 
 ### Screenshots
 
-![Screenshot1](screenshots/react-demo-v6.5-screen1.png)
+![Screenshot1](screenshots/react-demo-screen1.png)
 
-![Screenshot2](screenshots/react-demo-v6.5-screen2.png)
+![Screenshot2](screenshots/react-demo-screen2.png)
 
-![Screenshot3](screenshots/react-demo-v6-screen3.png)
+![Screenshot3](screenshots/react-demo-screen3.png)
 
 
 
@@ -31,7 +31,7 @@ If you want to build something simpler from scratch, you can follow the README t
 ## Prerequisites
 
 - **Node.js >= 22** (required by Vite 8; enforced via `engines`)
-- **Yarn 1.22+** — the repo ships a `yarn.lock`; do not mix with npm or pnpm
+- **npm 10+** — the repo ships a `package-lock.json`; use npm rather than yarn, pnpm or bun
 - **TypeScript >= 5.9**, **React 19.2**, **MUI 7.3**, **react-router 7.18**, **Vite 8.1**, **Storybook 10.5**, **MSW 2.3**, **Vitest 3.2**
 
 Quick check: `node -v` should report v22.x or newer.
@@ -43,12 +43,12 @@ Quick check: `node -v` should report v22.x or newer.
 ```bash
 git clone https://github.com/harryho/react-crm.git
 cd react-crm
-yarn install
+npm install
 
-yarn dev             # Vite + MSW mock API on http://localhost:5173
-yarn storybook       # Storybook on http://localhost:6006
-yarn test            # Vitest unit tests
-yarn build           # tsc + Vite production build
+npm run dev         # Vite + MSW mock API on http://localhost:5173
+npm run storybook   # Storybook on http://localhost:6006
+npm test            # Vitest unit tests
+npm run build       # tsc + Vite production build
 ```
 
 ----
